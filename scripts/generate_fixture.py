@@ -64,7 +64,7 @@ def main():
     rows = build_rows(build_enterprises())
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["enterprise_id", "site", "tier", "stage", "health_score", "churn_90d"])
         writer.writerows(rows)
     churn = sum(row[5] for row in rows)

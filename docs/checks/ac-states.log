@@ -8,10 +8,10 @@ AC2|small_segment_key_count|1|1|docs/checks/ac2-segment-suppression.log
 AC2|large_segment_keys|auc,auc_ci95,auc_valid_resamples,churn_rate,churned,n|auc,auc_ci95,auc_valid_resamples,churn_rate,churned,n|docs/checks/ac2-segment-suppression.log
 AC2|segment_tests_passed|5|5|docs/checks/ac2-segment-suppression.log
 AC2|check_ac_ac2_exit_code|0|0|docs/checks/ac2-segment-suppression.log
-AC3|report_digest32_run_a|886357fdba42966cc5369fd509ae24f8|886357fdba42966cc5369fd509ae24f8|docs/checks/ac3-bootstrap-determinism.log
-AC3|report_digest32_run_b|886357fdba42966cc5369fd509ae24f8|886357fdba42966cc5369fd509ae24f8|docs/checks/ac3-bootstrap-determinism.log
-AC3|report_bytes_run_a|11843|11843|docs/checks/ac3-bootstrap-determinism.log
-AC3|report_bytes_run_b|11843|11843|docs/checks/ac3-bootstrap-determinism.log
+AC3|report_digest32_run_a|cf3744ade3254a5fba3431b013783caf|cf3744ade3254a5fba3431b013783caf|docs/checks/ac3-bootstrap-determinism.log
+AC3|report_digest32_run_b|cf3744ade3254a5fba3431b013783caf|cf3744ade3254a5fba3431b013783caf|docs/checks/ac3-bootstrap-determinism.log
+AC3|report_bytes_run_a|11351|11351|docs/checks/ac3-bootstrap-determinism.log
+AC3|report_bytes_run_b|11351|11351|docs/checks/ac3-bootstrap-determinism.log
 AC3|bytes_identical|True|True|docs/checks/ac3-bootstrap-determinism.log
 AC3|first_differing_offset|none|none|docs/checks/ac3-bootstrap-determinism.log
 AC3|ci_auc_run_a|0.737836502293,0.807472101045|0.737836502293,0.807472101045|docs/checks/ac3-bootstrap-determinism.log

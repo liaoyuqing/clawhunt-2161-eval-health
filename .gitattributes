@@ -1,0 +1,4 @@
+# keep the repository byte stable across platforms: text files are LF everywhere
+* text=auto eol=lf
+*.png binary
+*.pyc binary

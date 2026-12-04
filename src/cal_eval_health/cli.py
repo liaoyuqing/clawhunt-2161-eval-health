@@ -43,8 +43,8 @@ def main(argv=None):
 
     out = Path(arguments.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "report.json").write_text(report.dumps_report(result), encoding="utf-8")
-    (out / "calibration-run-record.json").write_text(report.dumps_run_record(result), encoding="utf-8")
+    (out / "report.json").write_text(report.dumps_report(result), encoding="utf-8", newline="\n")
+    (out / "calibration-run-record.json").write_text(report.dumps_run_record(result), encoding="utf-8", newline="\n")
     if not arguments.no_figures:
         plots.write_all(records, result, out / "figures")
 

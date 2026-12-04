@@ -1,4 +1,4 @@
 # command: python -m pytest -q -p no:cacheprovider
 # exit: 0
 ......................................                                   [100%]
-38 passed in 19.82s
+38 passed in 12.07s

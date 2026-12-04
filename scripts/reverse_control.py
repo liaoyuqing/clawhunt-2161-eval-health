@@ -15,6 +15,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def read_raw(path):
+    """Read text without newline translation so a restore is byte exact."""
+    with Path(path).open("r", encoding="utf-8", newline="") as handle:
+        return handle.read()
+
 MUTATIONS = [
     {
         "id": "M1",
@@ -74,7 +80,7 @@ def main(argv):
     code, summary, _ = run_tests(["tests"])
     log_lines.append("BASELINE|full_suite|exit=" + str(code) + "|" + summary)
     if code != 0:
-        Path(arguments.log).write_text(chr(10).join(log_lines) + chr(10), encoding="utf-8")
+        Path(arguments.log).write_text(chr(10).join(log_lines) + chr(10), encoding="utf-8", newline="")
         print("baseline suite is not green, aborting")
         return 1
 
@@ -82,22 +88,22 @@ def main(argv):
         target = ROOT / mutation["path"]
         backup = target.with_suffix(target.suffix + ".orig")
         if backup.exists():
-            target.write_text(backup.read_text(encoding="utf-8"), encoding="utf-8")
+            target.write_text(read_raw(backup), encoding="utf-8", newline="")
             backup.unlink()
             log_lines.append(mutation["id"] + "|" + mutation["name"] + "|recovered|stale backup restored before running")
-        original = target.read_text(encoding="utf-8")
+        original = read_raw(target)
         original_digest = hashlib.sha256(original.encode("utf-8")).hexdigest()[:32]
         if original.count(mutation["old"]) != 1:
             log_lines.append(mutation["id"] + "|" + mutation["name"] + "|SKIPPED|anchor not unique")
             continue
-        backup.write_text(original, encoding="utf-8")
+        backup.write_text(original, encoding="utf-8", newline="")
         try:
-            target.write_text(original.replace(mutation["old"], mutation["new"]), encoding="utf-8")
+            target.write_text(original.replace(mutation["old"], mutation["new"]), encoding="utf-8", newline="")
             code, summary, failures = run_tests(mutation["tests"])
         finally:
-            target.write_text(original, encoding="utf-8")
+            target.write_text(original, encoding="utf-8", newline="")
             backup.unlink()
-        restored = hashlib.sha256(target.read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:32]
+        restored = hashlib.sha256(read_raw(target).encode("utf-8")).hexdigest()[:32]
         log_lines.append(
             mutation["id"] + "|" + mutation["name"] + "|" + " ".join(mutation["tests"]) + "|exit=" + str(code)
             + "|" + summary + "|restored=" + ("ok" if restored == original_digest else "MISMATCH")
@@ -112,7 +118,7 @@ def main(argv):
     print("restored full suite exit=" + str(code) + " " + summary)
 
     Path(arguments.log).parent.mkdir(parents=True, exist_ok=True)
-    Path(arguments.log).write_text(chr(10).join(log_lines) + chr(10), encoding="utf-8")
+    Path(arguments.log).write_text(chr(10).join(log_lines) + chr(10), encoding="utf-8", newline="")
     return 0 if code == 0 else 1
 
 
