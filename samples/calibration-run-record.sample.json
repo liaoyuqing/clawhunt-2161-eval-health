@@ -1,0 +1,31 @@
+{
+  "applied": false,
+  "evidence": {
+    "figures": "figures/",
+    "report": "report.json"
+  },
+  "input": {
+    "fingerprint": "d5ade5f4684887a4",
+    "rows": 1449
+  },
+  "metrics": {
+    "auc": 0.773857128699,
+    "ks": 0.426375345264,
+    "pr_auc": 0.644710173325
+  },
+  "module": "cal.eval-health",
+  "recommendation": {
+    "discrimination_grade": "acceptable",
+    "suggested_next_step": "先复核低分分箱的样本构成，再决定是否调整权重。",
+    "summary": "区分度可接受，但低分区仍有提升空间。"
+  },
+  "record_type": "calibration_run_record",
+  "requires_human_review": true,
+  "schema": "cal-eval-health/report-v1",
+  "side_effects": {
+    "money_calculation": false,
+    "online_config_modified": false,
+    "outbound_delivery": false
+  },
+  "status": "pending_review"
+}

@@ -1,0 +1,12 @@
+# command: python scripts/check_ac.py ac3
+# exit: 0
+=== ac3 ===
+run_a_exit=0 run_b_exit=0
+run_a_bytes=11843 run_b_bytes=11843
+run_a_digest32=886357fdba42966cc5369fd509ae24f8
+run_b_digest32=886357fdba42966cc5369fd509ae24f8
+bytes_identical=True
+first_differing_offset=none
+ci_auc_a=[0.737836502293, 0.807472101045] ci_auc_b=[0.737836502293, 0.807472101045]
+ci_identical=True
+RESULT PASS

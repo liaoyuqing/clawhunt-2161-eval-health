@@ -1,0 +1,492 @@
+{
+  "band_curve": [
+    {
+      "band": "0-20",
+      "churn_rate": 1.0,
+      "churn_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "churn_rate_valid_resamples": 998,
+      "churned": 14,
+      "high": 20.0,
+      "low": 0.0,
+      "n": 14
+    },
+    {
+      "band": "20-40",
+      "churn_rate": 0.6896551724137931,
+      "churn_rate_ci95": [
+        0.629433283287,
+        0.74877475128
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 160,
+      "high": 40.0,
+      "low": 20.0,
+      "n": 232
+    },
+    {
+      "band": "40-60",
+      "churn_rate": 0.36644951140065146,
+      "churn_rate_ci95": [
+        0.312361115816,
+        0.426627678151
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 225,
+      "high": 60.0,
+      "low": 40.0,
+      "n": 614
+    },
+    {
+      "band": "60-80",
+      "churn_rate": 0.16055045871559634,
+      "churn_rate_ci95": [
+        0.120685098783,
+        0.206551206755
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 70,
+      "high": 80.0,
+      "low": 60.0,
+      "n": 436
+    },
+    {
+      "band": "80-100",
+      "churn_rate": 0.058823529411764705,
+      "churn_rate_ci95": [
+        0.008390127705,
+        0.121963663514
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 9,
+      "high": 100.0,
+      "low": 80.0,
+      "n": 153
+    }
+  ],
+  "config": {
+    "bands": [
+      {
+        "high": 20.0,
+        "label": "0-20",
+        "low": 0.0
+      },
+      {
+        "high": 40.0,
+        "label": "20-40",
+        "low": 20.0
+      },
+      {
+        "high": 60.0,
+        "label": "40-60",
+        "low": 40.0
+      },
+      {
+        "high": 80.0,
+        "label": "60-80",
+        "low": 60.0
+      },
+      {
+        "high": 100.0,
+        "label": "80-100",
+        "low": 80.0
+      }
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_unit": "enterprise_id",
+    "ci_level": 0.95,
+    "deciles": 10,
+    "min_segment_sample": 50,
+    "positive_label": "churn_90d=1",
+    "risk_score": "-health_score",
+    "seed": 20240101,
+    "segment_dimensions": [
+      {
+        "key": "site",
+        "label": "会所"
+      },
+      {
+        "key": "tier",
+        "label": "会员等级"
+      },
+      {
+        "key": "stage",
+        "label": "企业阶段"
+      }
+    ]
+  },
+  "decile_table": [
+    {
+      "churn_rate": 0.7931034482758621,
+      "churn_rate_ci95": [
+        0.726546585648,
+        0.857163989856
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 115,
+      "cumulative_capture": 0.2405857740585774,
+      "cumulative_capture_ci95": [
+        0.16088115756,
+        0.33008424861
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 1,
+      "label": "D1",
+      "n": 145,
+      "score_high": 35.660000000000004,
+      "score_low": 0.0
+    },
+    {
+      "churn_rate": 0.5833333333333334,
+      "churn_rate_ci95": [
+        0.513866341991,
+        0.654139979579
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 84,
+      "cumulative_capture": 0.41631799163179917,
+      "cumulative_capture_ci95": [
+        0.321693093728,
+        0.516325319831
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 2,
+      "label": "D2",
+      "n": 144,
+      "score_high": 41.92,
+      "score_low": 35.660000000000004
+    },
+    {
+      "churn_rate": 0.4452054794520548,
+      "churn_rate_ci95": [
+        0.326639534884,
+        0.557148711944
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 65,
+      "cumulative_capture": 0.5523012552301255,
+      "cumulative_capture_ci95": [
+        0.46411173215,
+        0.639551127214
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 3,
+      "label": "D3",
+      "n": 146,
+      "score_high": 46.388000000000005,
+      "score_low": 41.92
+    },
+    {
+      "churn_rate": 0.3931034482758621,
+      "churn_rate_ci95": [
+        0.289293781557,
+        0.502995848793
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 57,
+      "cumulative_capture": 0.6715481171548117,
+      "cumulative_capture_ci95": [
+        0.596890907276,
+        0.74630404726
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 4,
+      "label": "D4",
+      "n": 145,
+      "score_high": 51.394,
+      "score_low": 46.388000000000005
+    },
+    {
+      "churn_rate": 0.2916666666666667,
+      "churn_rate_ci95": [
+        0.195422932331,
+        0.392038709677
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 42,
+      "cumulative_capture": 0.7594142259414226,
+      "cumulative_capture_ci95": [
+        0.68418641499,
+        0.824411134904
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 5,
+      "label": "D5",
+      "n": 144,
+      "score_high": 55.37,
+      "score_low": 51.394
+    },
+    {
+      "churn_rate": 0.25517241379310346,
+      "churn_rate_ci95": [
+        0.182481751825,
+        0.333333333333
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 37,
+      "cumulative_capture": 0.8368200836820083,
+      "cumulative_capture_ci95": [
+        0.775451388889,
+        0.88867672101
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 6,
+      "label": "D6",
+      "n": 145,
+      "score_high": 60.21600000000002,
+      "score_low": 55.37
+    },
+    {
+      "churn_rate": 0.21379310344827587,
+      "churn_rate_ci95": [
+        0.158322368421,
+        0.272741389046
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 31,
+      "cumulative_capture": 0.9016736401673641,
+      "cumulative_capture_ci95": [
+        0.851766198057,
+        0.942421795238
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 7,
+      "label": "D7",
+      "n": 145,
+      "score_high": 64.86400000000002,
+      "score_low": 60.21600000000002
+    },
+    {
+      "churn_rate": 0.1793103448275862,
+      "churn_rate_ci95": [
+        0.118108869204,
+        0.243090277778
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 26,
+      "cumulative_capture": 0.9560669456066946,
+      "cumulative_capture_ci95": [
+        0.920647137584,
+        0.982019364745
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 8,
+      "label": "D8",
+      "n": 145,
+      "score_high": 70.924,
+      "score_low": 64.86400000000002
+    },
+    {
+      "churn_rate": 0.10344827586206896,
+      "churn_rate_ci95": [
+        0.055900621118,
+        0.166666666667
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 15,
+      "cumulative_capture": 0.9874476987447699,
+      "cumulative_capture_ci95": [
+        0.968091941971,
+        1.0
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 9,
+      "label": "D9",
+      "n": 145,
+      "score_high": 80.61800000000001,
+      "score_low": 70.924
+    },
+    {
+      "churn_rate": 0.041379310344827586,
+      "churn_rate_ci95": [
+        0.0,
+        0.089943081017
+      ],
+      "churn_rate_valid_resamples": 1000,
+      "churned": 6,
+      "cumulative_capture": 1.0,
+      "cumulative_capture_ci95": [
+        1.0,
+        1.0
+      ],
+      "cumulative_capture_valid_resamples": 1000,
+      "decile": 10,
+      "label": "D10",
+      "n": 145,
+      "score_high": 100.0,
+      "score_low": 80.61800000000001
+    }
+  ],
+  "input": {
+    "churn_rate": 0.329882677709,
+    "churned": 478,
+    "enterprises": 42,
+    "fingerprint": "d5ade5f4684887a4",
+    "health_score": {
+      "max": 100.0,
+      "mean": 56.734727398206,
+      "min": 0.0
+    },
+    "retained": 971,
+    "rows": 1449
+  },
+  "metrics": {
+    "auc": {
+      "ci95": [
+        0.737836502293,
+        0.807472101045
+      ],
+      "valid_resamples": 1000,
+      "value": 0.773857128699
+    },
+    "ks": {
+      "ci95": [
+        0.37392245179,
+        0.485276462978
+      ],
+      "fpr": 0.240988671473,
+      "health_cut": 50.69,
+      "risk_cut": -50.69,
+      "tpr": 0.667364016736,
+      "valid_resamples": 1000,
+      "value": 0.426375345264
+    },
+    "pr_auc": {
+      "ci95": [
+        0.579375480321,
+        0.712582176075
+      ],
+      "valid_resamples": 1000,
+      "value": 0.644710173325
+    }
+  },
+  "recommendation": {
+    "discrimination_grade": "acceptable",
+    "suggested_next_step": "先复核低分分箱的样本构成，再决定是否调整权重。",
+    "summary": "区分度可接受，但低分区仍有提升空间。"
+  },
+  "schema": "cal-eval-health/report-v1",
+  "segments": {
+    "site": {
+      "Venue-Alpha": {
+        "auc": 0.7758296335314923,
+        "auc_ci95": [
+          0.687129171276,
+          0.833356547086
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.261455525606469,
+        "churned": 97,
+        "n": 371
+      },
+      "Venue-Beta": {
+        "auc": 0.7254818206670312,
+        "auc_ci95": [
+          0.667175276597,
+          0.780862136876
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.34444444444444444,
+        "churned": 124,
+        "n": 360
+      },
+      "Venue-Delta": {
+        "auc": 0.7861711425393294,
+        "auc_ci95": [
+          0.66462230168,
+          0.878050172625
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.3483483483483483,
+        "churned": 116,
+        "n": 333
+      },
+      "Venue-Epsilon": {
+        "n": 37
+      },
+      "Venue-Gamma": {
+        "auc": 0.78226395409494,
+        "auc_ci95": [
+          0.720139807938,
+          0.850969654508
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.3879310344827586,
+        "churned": 135,
+        "n": 348
+      }
+    },
+    "stage": {
+      "Stage-Growth": {
+        "auc": 0.7665629122691293,
+        "auc_ci95": [
+          0.698641548705,
+          0.829000881522
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.252465483234714,
+        "churned": 128,
+        "n": 507
+      },
+      "Stage-Launch": {
+        "auc": 0.7918605418605419,
+        "auc_ci95": [
+          0.728796336754,
+          0.836405799783
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.3533980582524272,
+        "churned": 182,
+        "n": 515
+      },
+      "Stage-Scale": {
+        "auc": 0.7578369185512043,
+        "auc_ci95": [
+          0.712294798302,
+          0.799231689567
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.39344262295081966,
+        "churned": 168,
+        "n": 427
+      }
+    },
+    "tier": {
+      "Tier-Basic": {
+        "auc": 0.7252400960384153,
+        "auc_ci95": [
+          0.671895108293,
+          0.766793681658
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.2839248434237996,
+        "churned": 136,
+        "n": 479
+      },
+      "Tier-Premium": {
+        "auc": 0.7581409061513296,
+        "auc_ci95": [
+          0.693132981518,
+          0.827541269438
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.4172043010752688,
+        "churned": 194,
+        "n": 465
+      },
+      "Tier-Standard": {
+        "auc": 0.8180785827844651,
+        "auc_ci95": [
+          0.753943865159,
+          0.863528478893
+        ],
+        "auc_valid_resamples": 1000,
+        "churn_rate": 0.29306930693069305,
+        "churned": 148,
+        "n": 505
+      }
+    }
+  }
+}

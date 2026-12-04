@@ -1,0 +1,4 @@
+# command: python scripts/verify_ac_log.py
+# exit: 0
+rows=21
+RESULT PASS

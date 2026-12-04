@@ -1,0 +1,8 @@
+# command: python scripts/check_ac.py ac2
+# exit: 0
+=== ac2 ===
+small_segment_keys=n
+small_segment_json={"n": 37}
+large_segment_keys=auc,auc_ci95,auc_valid_resamples,churn_rate,churned,n
+large_segment_auc=0.881536
+RESULT PASS

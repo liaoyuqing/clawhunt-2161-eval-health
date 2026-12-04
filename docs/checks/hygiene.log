@@ -1,0 +1,17 @@
+# forbidden term and credential scan over the whole repository
+files_scanned=40
+vendor_prefix=0
+auth_scheme=0
+long_hex_digest=0
+loopback_host=0
+loopback_ip=0
+ipv4_literal=0
+triple_x=0
+zh_marker=0
+en_marker=0
+todo_marker=0
+filler_text=1
+  at repo\docs\checks\hygiene.log:13
+secret_material=0
+total_hits=1
+RESULT FAIL
