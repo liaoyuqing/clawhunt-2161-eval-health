@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -61,9 +62,25 @@ MUTATIONS = [
 ]
 
 
+def purge_pycache():
+    """删除 ROOT 下的 __pycache__，避免同长度字符串还原后被陈旧 .pyc 骗过。"""
+    removed = 0
+    for cache_dir in ROOT.rglob("__pycache__"):
+        if ".git" in cache_dir.parts:
+            continue
+        for item in cache_dir.iterdir():
+            item.unlink()
+        cache_dir.rmdir()
+        removed += 1
+    return removed
+
+
 def run_tests(targets):
-    command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"] + list(targets)
-    completed = subprocess.run(command, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    purge_pycache()
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    command = [sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider"] + list(targets)
+    completed = subprocess.run(command, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     output = (completed.stdout or "") + (completed.stderr or "")
     lines = [line for line in output.splitlines() if line.strip()]
     summary = lines[-1] if lines else "no output"
@@ -103,10 +120,12 @@ def main(argv):
         finally:
             target.write_text(original, encoding="utf-8", newline="")
             backup.unlink()
+            purged = purge_pycache()
         restored = hashlib.sha256(read_raw(target).encode("utf-8")).hexdigest()[:32]
         log_lines.append(
             mutation["id"] + "|" + mutation["name"] + "|" + " ".join(mutation["tests"]) + "|exit=" + str(code)
             + "|" + summary + "|restored=" + ("ok" if restored == original_digest else "MISMATCH")
+            + "|pycache_purged=" + str(purged)
             + "|why=" + mutation["why"]
         )
         for failure in failures[:6]:

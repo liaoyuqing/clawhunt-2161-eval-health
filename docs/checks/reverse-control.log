@@ -1,18 +1,18 @@
 # reverse control: deliberately break the code, expect red tests, restore
-BASELINE|full_suite|exit=0|38 passed in 15.72s
-M1|auc_sign_flipped|tests/test_auc_parity.py|exit=1|8 failed, 5 passed in 5.62s|restored=ok|why=risk direction reversed, AUC becomes 1 - AUC
+BASELINE|full_suite|exit=0|38 passed in 8.98s
+M1|auc_sign_flipped|tests/test_auc_parity.py|exit=1|8 failed, 5 passed in 1.65s|restored=ok|pycache_purged=0|why=risk direction reversed, AUC becomes 1 - AUC
   FAILED tests/test_auc_parity.py::test_auc_matches_sklearn_on_fixture - assert...
   FAILED tests/test_auc_parity.py::test_auc_matches_sklearn_with_tied_scores[0]
   FAILED tests/test_auc_parity.py::test_auc_matches_sklearn_with_tied_scores[1]
   FAILED tests/test_auc_parity.py::test_auc_matches_sklearn_with_tied_scores[2]
   FAILED tests/test_auc_parity.py::test_auc_matches_sklearn_with_tied_scores[3]
   FAILED tests/test_auc_parity.py::test_auc_matches_sklearn_with_tied_scores[4]
-M2|min_segment_sample_lowered|tests/test_segments.py|exit=1|2 failed, 3 passed in 0.99s|restored=ok|why=small segments would start reporting an AUC
+M2|min_segment_sample_lowered|tests/test_segments.py|exit=1|2 failed, 3 passed in 0.25s|restored=ok|pycache_purged=0|why=small segments would start reporting an AUC
   FAILED tests/test_segments.py::test_small_segment_reports_only_the_row_count
   FAILED tests/test_segments.py::test_every_dimension_applies_the_same_rule - A...
-M3|fixed_seed_removed|tests/test_bootstrap.py::test_same_seed_reproduces_every_number|exit=1|1 failed in 2.59s|restored=ok|why=every run draws different intervals
+M3|fixed_seed_removed|tests/test_bootstrap.py::test_same_seed_reproduces_every_number|exit=1|1 failed in 1.38s|restored=ok|pycache_purged=0|why=every run draws different intervals
   FAILED tests/test_bootstrap.py::test_same_seed_reproduces_every_number - asse...
-M4|decile_order_reversed|tests/test_binning.py|exit=1|2 failed, 3 passed in 0.68s|restored=ok|why=D1 would hold the highest scores instead of the lowest
+M4|decile_order_reversed|tests/test_binning.py|exit=1|2 failed, 3 passed in 0.23s|restored=ok|pycache_purged=0|why=D1 would hold the highest scores instead of the lowest
   FAILED tests/test_binning.py::test_decile_table_covers_every_row - assert 0.0...
   FAILED tests/test_binning.py::test_constant_scores_do_not_crash - assert None...
-RESTORED|full_suite|exit=0|38 passed in 12.16s
+RESTORED|full_suite|exit=0|38 passed in 9.42s
